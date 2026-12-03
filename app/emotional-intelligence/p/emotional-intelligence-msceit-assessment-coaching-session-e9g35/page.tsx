@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import MsceitGallery from './msceit-gallery';
 import styles from './page.module.css';
 
@@ -57,6 +58,37 @@ export const metadata: Metadata = {
   },
 };
 
+const msceitSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Course',
+      '@id': `https://www.grandstrategy.llc${pagePath}#course`,
+      name: 'MSCEIT 2 Practitioner Certification - 2026 Cohort',
+      description: 'Certification to administer, interpret and provide feedback on the MSCEIT 2 ability-based emotional intelligence assessment.',
+      url: `https://www.grandstrategy.llc${pagePath}`,
+      provider: { '@id': 'https://www.grandstrategy.llc/#organization' },
+      educationalCredentialAwarded: 'MSCEIT 2 practitioner certification',
+      timeRequired: 'P2D',
+      offers: {
+        '@type': 'Offer',
+        price: '2995',
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/InStock',
+        url: `https://www.grandstrategy.llc${pagePath}`,
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.grandstrategy.llc/' },
+        { '@type': 'ListItem', position: 2, name: 'Emotional Intelligence', item: 'https://www.grandstrategy.llc/#emotional-intelligence' },
+        { '@type': 'ListItem', position: 3, name: 'MSCEIT 2 Certification', item: `https://www.grandstrategy.llc${pagePath}` },
+      ],
+    },
+  ],
+};
+
 function BrandMark() {
   return <span className={styles.brandMark} aria-hidden="true"><img src="/grand-strategy-mark-white.png" alt="" /></span>;
 }
@@ -66,13 +98,15 @@ export default function MsceitCertificationPage() {
 
   return (
     <main className={styles.page}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(msceitSchema) }} />
       <header className={styles.header}>
-        <a className={styles.brand} href="/" aria-label="Grand Strategy home"><BrandMark /><span>Grand Strategy</span></a>
+        <Link className={styles.brand} href="/" aria-label="Grand Strategy home"><BrandMark /><span>Grand Strategy</span></Link>
         <nav aria-label="Course page navigation">
           <a href="#overview">Overview</a>
           <a href="#program">Program</a>
           <a href="#credentials">Credentials</a>
-          <a href="/#emotional-intelligence">Emotional Intelligence</a>
+          <Link href="/#emotional-intelligence">Emotional Intelligence</Link>
+          <a href="/faq#msceit">FAQs</a>
         </nav>
         <a className={styles.headerCta} href={registrationEmail}>Request a place</a>
       </header>
@@ -199,9 +233,9 @@ export default function MsceitCertificationPage() {
       </section>
 
       <footer className={styles.footer}>
-        <a className={styles.brand} href="/"><BrandMark /><span>Grand Strategy</span></a>
+        <Link className={styles.brand} href="/"><BrandMark /><span>Grand Strategy</span></Link>
         <p>Human-centered transformation for the AI era.</p>
-        <div><a href="/">Home</a><a href="/#emotional-intelligence">Emotional Intelligence</a><a href="mailto:hello@grandstrategy.llc">hello@grandstrategy.llc</a></div>
+        <div><Link href="/">Home</Link><a href="/faq#msceit">MSCEIT FAQs</a><a href="/capabilitystatement">Capability statement</a><a href="mailto:hello@grandstrategy.llc">hello@grandstrategy.llc</a></div>
         <p className={styles.copyright}>© {new Date().getFullYear()} Grand Strategy Consulting LLC</p>
       </footer>
     </main>

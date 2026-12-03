@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import styles from './page.module.css';
 
 const documentUrl = '/grand-strategy-consulting-federal-capability-statement.pdf';
@@ -12,6 +13,7 @@ const navItems = [
   ['Change & Transformation', '/#transformation'],
   ['Results', '/#results'],
   ['About', '/#about'],
+  ['FAQs', '/faq'],
   ['Capability Statement', '/capabilitystatement'],
 ];
 
@@ -32,6 +34,33 @@ export const metadata: Metadata = {
     description: 'Core capabilities, relevant experience and federal company data from Grand Strategy Consulting LLC.',
     images: ['/social/capability-statement.png'],
   },
+};
+
+const capabilitySchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'DigitalDocument',
+      '@id': 'https://www.grandstrategy.llc/capabilitystatement#document',
+      name: 'Grand Strategy Consulting LLC Federal Capability Statement',
+      description: 'Core capabilities, delivery experience, key personnel and federal company data for Grand Strategy Consulting LLC.',
+      url: 'https://www.grandstrategy.llc/capabilitystatement',
+      encoding: {
+        '@type': 'MediaObject',
+        contentUrl: 'https://www.grandstrategy.llc/grand-strategy-consulting-federal-capability-statement.pdf',
+        encodingFormat: 'application/pdf',
+      },
+      publisher: { '@id': 'https://www.grandstrategy.llc/#organization' },
+      dateModified: '2026-11-01',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.grandstrategy.llc/' },
+        { '@type': 'ListItem', position: 2, name: 'Federal Capability Statement', item: 'https://www.grandstrategy.llc/capabilitystatement' },
+      ],
+    },
+  ],
 };
 
 function Brand() {
@@ -56,13 +85,14 @@ export default function CapabilityStatementPage() {
 
   return (
     <main className={styles.statementPage}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(capabilitySchema) }} />
       <header className="site-header">
-        <a className="brand" href="/" aria-label="Grand Strategy home"><Brand /><span>Grand Strategy</span></a>
+        <Link className="brand" href="/" aria-label="Grand Strategy home"><Brand /><span>Grand Strategy</span></Link>
         <nav aria-label="Primary navigation">{navigationLinks}</nav>
-        <a className="nav-cta" href="/#contact">Assess our readiness</a>
+        <Link className="nav-cta" href="/#contact">Assess our readiness</Link>
         <details className="mobile-menu">
           <summary aria-label="Open navigation"><span /><span /><span /></summary>
-          <div>{navigationLinks}<a href="/#contact">Assess our readiness</a></div>
+          <div>{navigationLinks}<Link href="/#contact">Assess our readiness</Link></div>
         </details>
       </header>
 
@@ -108,9 +138,9 @@ export default function CapabilityStatementPage() {
       </section>
 
       <footer>
-        <a className="brand" href="/"><Brand /><span>Grand Strategy</span></a>
+        <Link className="brand" href="/"><Brand /><span>Grand Strategy</span></Link>
         <p>Human-centered transformation for the AI era.</p>
-        <div><a href="/ai-readiness">AI readiness</a><a href="/#skills">AI skills</a><a href="/#about">About</a><a href="/capabilitystatement" aria-current="page">Capability statement</a></div>
+        <div><a href="/ai-readiness">AI readiness</a><a href="/copilot-training">Copilot training</a><a href="/faq">FAQs</a><a href="/capabilitystatement" aria-current="page">Capability statement</a></div>
         <p className="copyright">© {new Date().getFullYear()} Grand Strategy Consulting LLC</p>
       </footer>
     </main>

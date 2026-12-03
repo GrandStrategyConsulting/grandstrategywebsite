@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
@@ -20,6 +21,29 @@ export const metadata: Metadata = {
   },
 };
 
+const workflowSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': 'https://www.grandstrategy.llc/ai-workflow-solutions#service',
+      name: 'Human-led AI Workflow Solutions',
+      serviceType: 'AI workflow analysis, redesign and implementation support',
+      description: 'Human-led AI workflow redesign that improves capacity, clarity and performance while keeping people in control.',
+      url: 'https://www.grandstrategy.llc/ai-workflow-solutions',
+      provider: { '@id': 'https://www.grandstrategy.llc/#organization' },
+      areaServed: 'Worldwide',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.grandstrategy.llc/' },
+        { '@type': 'ListItem', position: 2, name: 'AI Workflow Solutions', item: 'https://www.grandstrategy.llc/ai-workflow-solutions' },
+      ],
+    },
+  ],
+};
+
 const workflowSteps = [
   ['01', 'Discovery call', 'Clarify where work is getting stuck, what people are carrying manually and where AI could create useful capacity.'],
   ['02', 'Emotional Maths® mapping', 'Identify the work that requires human judgment, context, trust, care, creativity and strategic decision-making.'],
@@ -30,10 +54,12 @@ const workflowSteps = [
 function Brand() { return <span className={styles.brandMark} aria-hidden="true"><img src="/grand-strategy-mark-white.png" alt="" /></span>; }
 
 export default function AiWorkflowSolutionsPage() {
-  return <main className={styles.page}>
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(workflowSchema) }} />
+    <main className={styles.page}>
     <header className={styles.header}>
-      <a className={styles.brand} href="/" aria-label="Grand Strategy home"><Brand /><span>Grand Strategy</span></a>
-      <a className={styles.headerCta} href="/#contact">Book a discovery call</a>
+      <Link className={styles.brand} href="/" aria-label="Grand Strategy home"><Brand /><span>Grand Strategy</span></Link>
+      <Link className={styles.headerCta} href="/#contact">Book a discovery call</Link>
     </header>
 
     <section className={styles.hero}>
@@ -64,7 +90,8 @@ export default function AiWorkflowSolutionsPage() {
     </section>
 
     <section className={styles.cta}>
-      <p className={styles.sectionLabel}>Book your discovery call</p><h2>30 minutes. No pressure. No generic AI pitch.</h2><p>You will leave with a clearer sense of where AI belongs in your work, where it does not and what kind of system could help you save time without losing the human value your business depends on.</p><div><a className={styles.primary} href="https://calendar.app.google/p8DynbYQdBA4Kxs56" target="_blank" rel="noreferrer">Book a discovery call <span aria-hidden="true">↗</span></a><a className={styles.secondary} href="/#contact">Send an enquiry</a></div>
+      <p className={styles.sectionLabel}>Book your discovery call</p><h2>30 minutes. No pressure. No generic AI pitch.</h2><p>You will leave with a clearer sense of where AI belongs in your work, where it does not and what kind of system could help you save time without losing the human value your business depends on.</p><div><a className={styles.primary} href="https://calendar.app.google/p8DynbYQdBA4Kxs56" target="_blank" rel="noreferrer">Book a discovery call <span aria-hidden="true">↗</span></a><a className={styles.secondary} href="/faq#workflow-solutions">Read workflow FAQs</a><Link className={styles.secondary} href="/#contact">Send an enquiry</Link></div>
     </section>
-  </main>;
+    </main>
+  </>;
 }

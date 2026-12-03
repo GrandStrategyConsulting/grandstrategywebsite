@@ -8,7 +8,7 @@ const navItems = [
   ['AI Readiness', '#readiness'], ['AI Skills Workshops', '#skills'],
   ['AI Learning Circles', '#circles'], ['Emotional Intelligence', '#emotional-intelligence'],
   ['Change & Transformation', '#transformation'], ['Results', '#results'], ['About', '#about'],
-  ['Capability Statement', '/capabilitystatement'],
+  ['FAQs', '/faq'], ['Capability Statement', '/capabilitystatement'],
 ];
 
 const needs = [
@@ -183,7 +183,7 @@ export default function Home() {
                 {step.id === 'readiness' ? (
                   <section className="survey-enquiry" id="survey-enquiry" aria-labelledby="survey-enquiry-title">
                     <h4 id="survey-enquiry-title">Request a 15-minute conversation</h4>
-                    <p>Bring one decision about your orchestra’s people or next season. Mela Toro Waters can help you decide whether the Six Dimensions Culture Survey fits. There’s no commitment.</p>
+                    <p>Bring one decision about your organization&apos;s people or AI adoption. Mela Toro Waters can help you decide whether the Six Dimensions Culture Survey fits. There&apos;s no commitment.</p>
                     <div className="survey-enquiry-actions">
                       <a className="button primary" href={surveyEnquiryLink}>Email Mela to request a time</a>
                       <span>{surveyEnquiryAddress}</span>
@@ -241,6 +241,20 @@ export default function Home() {
         <div className="challenge-cloud">{['Adoption is inconsistent', 'Value is unclear', 'People are anxious', 'Training has not changed behavior', 'Use cases remain generic', 'Standards are missing', 'Processes are fragmented', 'Leaders need evidence'].map(item => <span key={item}>{item}</span>)}</div>
       </section>
 
+      <section className="faq-teaser section-pad" aria-labelledby="faq-teaser-title">
+        <div className="faq-teaser-intro">
+          <div className="section-label">Questions before the conversation</div>
+          <h2 id="faq-teaser-title">Understand the options before you choose a next step.</h2>
+          <p>Compare readiness, workflow redesign, Copilot training and MSCEIT® 2 support in one clear resource.</p>
+          <a className="button primary" href="/faq">Read all frequently asked questions</a>
+        </div>
+        <div className="faq-teaser-list">
+          <a href="/faq#ai-readiness"><strong>What is AI readiness?</strong><span>See what separates tool access from confident, responsible workplace use.</span></a>
+          <a href="/faq#copilot-training"><strong>Which Copilot course fits our team?</strong><span>Compare capabilities, cohort sizes, delivery time and published prices.</span></a>
+          <a href="/faq#msceit"><strong>How does MSCEIT® 2 certification work?</strong><span>Review the assessment, live course, credential credits and private-group options.</span></a>
+        </div>
+      </section>
+
       <section className="book-offer section-pad" id="discovery" aria-labelledby="book-offer-title">
         <div className="book-cover-shell">
           <a className="book-cover-link" href="https://www.stopwastingtimewithai.com/" target="_blank" rel="noreferrer" aria-label="Visit the Stop Wasting Time With AI website">
@@ -259,7 +273,7 @@ export default function Home() {
 
       <section className="final-cta contact-section" id="contact"><div className="final-glow" aria-hidden="true" /><div className="contact-intro"><p className="eyebrow">The human capability behind AI performance</p><h2>Give people more than access.<br /><span>Give them the capability to use AI well.</span></h2><p>Tell us where you want to begin. Send us a message via the form. We look forward to speaking with you.</p></div><ContactForm /></section>
 
-      <footer><a className="brand" href="#top"><Brand /><span>Grand Strategy</span></a><p>Human-centered transformation for the AI era.</p><div><a href="#readiness">AI readiness</a><a href="#skills">AI skills</a><a href="#circles">Learning Circles</a><a href="#about">About</a><a href="/capabilitystatement">Capability statement</a></div><p className="copyright">© {new Date().getFullYear()} Grand Strategy Consulting LLC</p></footer>
+      <footer><a className="brand" href="#top"><Brand /><span>Grand Strategy</span></a><p>Human-centered transformation for the AI era.</p><div><a href="/ai-readiness">AI readiness</a><a href="/copilot-training">Copilot training</a><a href="/ai-workflow-solutions">Workflow solutions</a><a href="/faq">FAQs</a><a href="/capabilitystatement">Capability statement</a></div><p className="copyright">© {new Date().getFullYear()} Grand Strategy Consulting LLC</p></footer>
     </main>
   );
 }

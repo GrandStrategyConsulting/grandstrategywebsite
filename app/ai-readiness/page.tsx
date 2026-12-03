@@ -9,6 +9,13 @@ export const metadata: Metadata = {
     description: 'Move from AI access to workforce judgment with a $9,997 pilot and a pathway to business-unit and enterprise adoption.',
     url: 'https://www.grandstrategy.llc/ai-readiness',
     type: 'website',
+    images: [{ url: '/social/ai-readiness.png', width: 1200, height: 630, alt: 'AI workforce readiness assessment and fluency pilot' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Your people have AI licenses. Do they have AI judgment?',
+    description: 'Move from AI access to workforce judgment with a focused 90-day fluency pilot.',
+    images: ['/social/ai-readiness.png'],
   },
 };
 

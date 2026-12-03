@@ -47,13 +47,13 @@ export const metadata: Metadata = {
     description: 'Live online MSCEIT 2 certification, assessment feedback, practical learning and approved credential credits.',
     url: pagePath,
     type: 'website',
-    images: [{ url: '/msceit2/certification-overview.png', width: 1080, height: 1080, alt: 'Get certified as an MSCEIT 2 practitioner' }],
+    images: [{ url: '/social/msceit-emotional-intelligence.png', width: 1200, height: 630, alt: 'MSCEIT 2 emotional intelligence assessment and certification' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'MSCEIT2 Certification - 2026 Cohort',
     description: 'Become qualified to administer and interpret the MSCEIT 2 assessment.',
-    images: ['/msceit2/certification-overview.png'],
+    images: ['/social/msceit-emotional-intelligence.png'],
   },
 };
 

@@ -4,6 +4,20 @@ import styles from './page.module.css';
 export const metadata: Metadata = {
   title: 'AI Workflow Solutions | Grand Strategy Consulting',
   description: 'Human-led AI workflow redesign that improves capacity, clarity and performance without losing judgment, trust or care.',
+  alternates: { canonical: 'https://www.grandstrategy.llc/ai-workflow-solutions' },
+  openGraph: {
+    title: 'AI Workflow Solutions | Grand Strategy Consulting',
+    description: 'Build practical AI-supported workflows that improve capacity while keeping human judgment, trust and care in the lead.',
+    url: 'https://www.grandstrategy.llc/ai-workflow-solutions',
+    type: 'website',
+    images: [{ url: '/social/ai-workflow-solutions.png', width: 1200, height: 630, alt: 'Human-centered AI workflow solutions' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'AI Workflow Solutions | Grand Strategy Consulting',
+    description: 'Human-led AI workflow redesign for more capacity, clarity and performance.',
+    images: ['/social/ai-workflow-solutions.png'],
+  },
 };
 
 const workflowSteps = [

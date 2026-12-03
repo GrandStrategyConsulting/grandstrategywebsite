@@ -18,6 +18,20 @@ const navItems = [
 export const metadata: Metadata = {
   title: 'Federal Capability Statement | Grand Strategy Consulting',
   description: 'View or download the Grand Strategy Consulting LLC Federal Capability Statement.',
+  alternates: { canonical: 'https://www.grandstrategy.llc/capabilitystatement' },
+  openGraph: {
+    title: 'Federal Capability Statement | Grand Strategy Consulting',
+    description: 'Review Grand Strategy Consulting LLC’s core capabilities, relevant delivery experience and federal company data.',
+    url: 'https://www.grandstrategy.llc/capabilitystatement',
+    type: 'website',
+    images: [{ url: '/social/capability-statement.png', width: 1200, height: 630, alt: 'Grand Strategy Consulting federal capability statement' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Federal Capability Statement | Grand Strategy Consulting',
+    description: 'Core capabilities, relevant experience and federal company data from Grand Strategy Consulting LLC.',
+    images: ['/social/capability-statement.png'],
+  },
 };
 
 function Brand() {

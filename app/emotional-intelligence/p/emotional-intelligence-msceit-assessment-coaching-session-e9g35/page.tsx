@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages */
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import MsceitGallery from './msceit-gallery';
 import styles from './page.module.css';
 
@@ -100,12 +100,12 @@ export default function MsceitCertificationPage() {
     <main className={styles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(msceitSchema) }} />
       <header className={styles.header}>
-        <Link className={styles.brand} href="/" aria-label="Grand Strategy home"><BrandMark /><span>Grand Strategy</span></Link>
+        <a className={styles.brand} href="/" aria-label="Grand Strategy home"><BrandMark /><span>Grand Strategy</span></a>
         <nav aria-label="Course page navigation">
           <a href="#overview">Overview</a>
           <a href="#program">Program</a>
           <a href="#credentials">Credentials</a>
-          <Link href="/#emotional-intelligence">Emotional Intelligence</Link>
+          <a href="/#emotional-intelligence">Emotional Intelligence</a>
           <a href="/faq#msceit">FAQs</a>
         </nav>
         <a className={styles.headerCta} href={registrationEmail}>Request a place</a>
@@ -233,9 +233,9 @@ export default function MsceitCertificationPage() {
       </section>
 
       <footer className={styles.footer}>
-        <Link className={styles.brand} href="/"><BrandMark /><span>Grand Strategy</span></Link>
+        <a className={styles.brand} href="/"><BrandMark /><span>Grand Strategy</span></a>
         <p>Human-centered transformation for the AI era.</p>
-        <div><Link href="/">Home</Link><a href="/faq#msceit">MSCEIT FAQs</a><a href="/capabilitystatement">Capability statement</a><a href="mailto:hello@grandstrategy.llc">hello@grandstrategy.llc</a></div>
+        <div><a href="/">Home</a><a href="/faq#msceit">MSCEIT FAQs</a><a href="/capabilitystatement">Capability statement</a><a href="mailto:hello@grandstrategy.llc">hello@grandstrategy.llc</a></div>
         <p className={styles.copyright}>© {new Date().getFullYear()} Grand Strategy Consulting LLC</p>
       </footer>
     </main>

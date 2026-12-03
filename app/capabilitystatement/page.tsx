@@ -1,6 +1,6 @@
+/* eslint-disable @next/next/no-html-link-for-pages */
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import styles from './page.module.css';
 
 const documentUrl = '/grand-strategy-consulting-federal-capability-statement.pdf';
@@ -87,12 +87,12 @@ export default function CapabilityStatementPage() {
     <main className={styles.statementPage}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(capabilitySchema) }} />
       <header className="site-header">
-        <Link className="brand" href="/" aria-label="Grand Strategy home"><Brand /><span>Grand Strategy</span></Link>
+        <a className="brand" href="/" aria-label="Grand Strategy home"><Brand /><span>Grand Strategy</span></a>
         <nav aria-label="Primary navigation">{navigationLinks}</nav>
-        <Link className="nav-cta" href="/#contact">Assess our readiness</Link>
+        <a className="nav-cta" href="/#contact">Assess our readiness</a>
         <details className="mobile-menu">
           <summary aria-label="Open navigation"><span /><span /><span /></summary>
-          <div>{navigationLinks}<Link href="/#contact">Assess our readiness</Link></div>
+          <div>{navigationLinks}<a href="/#contact">Assess our readiness</a></div>
         </details>
       </header>
 
@@ -138,7 +138,7 @@ export default function CapabilityStatementPage() {
       </section>
 
       <footer>
-        <Link className="brand" href="/"><Brand /><span>Grand Strategy</span></Link>
+        <a className="brand" href="/"><Brand /><span>Grand Strategy</span></a>
         <p>Human-centered transformation for the AI era.</p>
         <div><a href="/ai-readiness">AI readiness</a><a href="/copilot-training">Copilot training</a><a href="/faq">FAQs</a><a href="/capabilitystatement" aria-current="page">Capability statement</a></div>
         <p className="copyright">© {new Date().getFullYear()} Grand Strategy Consulting LLC</p>

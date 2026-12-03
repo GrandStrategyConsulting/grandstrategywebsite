@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages */
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { allFaqItems, faqCategories } from './faq-data';
 import styles from './page.module.css';
 
@@ -56,7 +56,7 @@ export default function FaqPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <header className={styles.header}>
-        <Link className={styles.brand} href="/" aria-label="Grand Strategy home"><BrandMark /><span>Grand Strategy</span></Link>
+        <a className={styles.brand} href="/" aria-label="Grand Strategy home"><BrandMark /><span>Grand Strategy</span></a>
         <nav aria-label="FAQ page navigation">
           <a href="/ai-readiness">AI readiness</a>
           <a href="/ai-workflow-solutions">Workflow solutions</a>
@@ -132,9 +132,9 @@ export default function FaqPage() {
       </section>
 
       <footer className={styles.footer}>
-        <Link className={styles.brand} href="/"><BrandMark /><span>Grand Strategy</span></Link>
+        <a className={styles.brand} href="/"><BrandMark /><span>Grand Strategy</span></a>
         <p>Human-centered transformation for the AI era.</p>
-        <div><Link href="/">Home</Link><a href="/faq" aria-current="page">FAQs</a><a href="/capabilitystatement">Capability statement</a><a href="mailto:hello@grandstrategy.llc">Contact</a></div>
+        <div><a href="/">Home</a><a href="/faq" aria-current="page">FAQs</a><a href="/capabilitystatement">Capability statement</a><a href="mailto:hello@grandstrategy.llc">Contact</a></div>
         <p>© {new Date().getFullYear()} Grand Strategy Consulting LLC</p>
       </footer>
     </main>

@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages */
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
@@ -58,8 +58,8 @@ export default function AiWorkflowSolutionsPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(workflowSchema) }} />
     <main className={styles.page}>
     <header className={styles.header}>
-      <Link className={styles.brand} href="/" aria-label="Grand Strategy home"><Brand /><span>Grand Strategy</span></Link>
-      <Link className={styles.headerCta} href="/#contact">Book a discovery call</Link>
+      <a className={styles.brand} href="/" aria-label="Grand Strategy home"><Brand /><span>Grand Strategy</span></a>
+      <a className={styles.headerCta} href="/#contact">Book a discovery call</a>
     </header>
 
     <section className={styles.hero}>
@@ -90,7 +90,7 @@ export default function AiWorkflowSolutionsPage() {
     </section>
 
     <section className={styles.cta}>
-      <p className={styles.sectionLabel}>Book your discovery call</p><h2>30 minutes. No pressure. No generic AI pitch.</h2><p>You will leave with a clearer sense of where AI belongs in your work, where it does not and what kind of system could help you save time without losing the human value your business depends on.</p><div><a className={styles.primary} href="https://calendar.app.google/p8DynbYQdBA4Kxs56" target="_blank" rel="noreferrer">Book a discovery call <span aria-hidden="true">↗</span></a><a className={styles.secondary} href="/faq#workflow-solutions">Read workflow FAQs</a><Link className={styles.secondary} href="/#contact">Send an enquiry</Link></div>
+      <p className={styles.sectionLabel}>Book your discovery call</p><h2>30 minutes. No pressure. No generic AI pitch.</h2><p>You will leave with a clearer sense of where AI belongs in your work, where it does not and what kind of system could help you save time without losing the human value your business depends on.</p><div><a className={styles.primary} href="https://calendar.app.google/p8DynbYQdBA4Kxs56" target="_blank" rel="noreferrer">Book a discovery call <span aria-hidden="true">↗</span></a><a className={styles.secondary} href="/faq#workflow-solutions">Read workflow FAQs</a><a className={styles.secondary} href="/#contact">Send an enquiry</a></div>
     </section>
     </main>
   </>;

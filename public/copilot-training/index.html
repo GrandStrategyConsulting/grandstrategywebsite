@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practical Microsoft Copilot training, workflow redesign and organizational AI adoption programs from Grand Strategy Consulting.">
+  <title>Microsoft Copilot Training | Grand Strategy Consulting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #06101f;
+      --ink-2: #0b1830;
+      --midnight: #111a4e;
+      --cyan: #24c8f2;
+      --cyan-strong: #00aeea;
+      --paper: #f4f7f9;
+      --white: #fff;
+      --muted: #aeb9ca;
+      --line: rgba(255,255,255,.16);
+      --dark-line: #d7e0e8;
+      --radius: 4px;
+      --shadow: 0 24px 70px rgba(5, 16, 31, .14);
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Poppins, Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.locked { overflow: hidden; }
+    button, select, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    img, svg { display: block; max-width: 100%; }
+
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 200;
+      padding: 10px 14px;
+      background: var(--cyan);
+      color: var(--ink);
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: none; }
+
+    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--cyan);
+      font-size: .92rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { margin: 0; letter-spacing: -.045em; line-height: 1.06; }
+    h1 { max-width: 850px; font-size: clamp(3.15rem, 7.8vw, 6.6rem); font-weight: 500; }
+    h2 { max-width: 900px; font-size: clamp(2.25rem, 5vw, 4.8rem); font-weight: 500; }
+    h3 { font-size: clamp(1.45rem, 2.5vw, 2.1rem); font-weight: 600; }
+    p { margin: 0; }
+    .lead { font-size: clamp(1.05rem, 1.7vw, 1.3rem); line-height: 1.65; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      padding: 14px 22px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      background: var(--cyan);
+      color: var(--ink);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-align: center;
+      text-decoration: none;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+    }
+    .btn:hover { background: #68dcf8; transform: translateY(-2px); }
+    .btn:focus-visible, select:focus-visible, input:focus-visible, .icon-btn:focus-visible {
+      outline: 3px solid #7ae0ff;
+      outline-offset: 3px;
+    }
+    .btn.secondary { border-color: rgba(255,255,255,.36); background: transparent; color: var(--white); }
+    .btn.secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn.dark { background: var(--ink); color: var(--white); }
+    .btn.dark:hover { background: var(--midnight); }
+    .btn.full { width: 100%; }
+    .btn[disabled], .btn.disabled { opacity: .45; cursor: not-allowed; pointer-events: none; transform: none; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      border-bottom: 1px solid var(--line);
+      background: rgba(6, 16, 31, .94);
+      color: var(--white);
+      backdrop-filter: blur(16px);
+    }
+    .nav-wrap { display: flex; min-height: 82px; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; white-space: nowrap; }
+    .brand-mark { width: 42px; height: 42px; color: #9aabc1; }
+    .brand-name { font-size: .82rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a { color: #d3d9e4; font-size: .8rem; text-decoration: none; }
+    .nav-links a:hover { color: var(--cyan); }
+    .cart-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      background: transparent;
+      color: var(--white);
+      font-size: .77rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .cart-count { display: grid; min-width: 24px; height: 24px; place-items: center; border-radius: 50%; background: var(--cyan); color: var(--ink); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 760px;
+      padding: 110px 0 96px;
+      background:
+        radial-gradient(circle at 82% 42%, rgba(26, 138, 190, .18), transparent 23%),
+        radial-gradient(circle at 96% 0%, rgba(45, 28, 104, .32), transparent 32%),
+        var(--ink);
+      color: var(--white);
+    }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(260px, .7fr); align-items: center; gap: 60px; }
+    .hero .lead { max-width: 740px; margin: 30px 0 34px; color: #c7d1df; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 28px; color: #8797ad; font-size: .78rem; }
+    .hero-meta span::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 9px; border: 1px solid var(--cyan); transform: rotate(45deg); }
+
+    .cube-field { position: relative; width: min(390px, 100%); aspect-ratio: 1; margin-left: auto; opacity: .72; }
+    .cube-field::before, .cube-field::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(174, 201, 221, .6);
+      transform: rotate(30deg) skewY(-30deg) scaleY(.86);
+    }
+    .cube-field::before { inset: 14%; }
+    .cube-field::after { inset: 27%; border-color: rgba(36, 200, 242, .64); }
+    .grid-lines {
+      position: absolute;
+      inset: 8%;
+      background-image:
+        linear-gradient(30deg, rgba(163,190,210,.52) 1px, transparent 1px),
+        linear-gradient(150deg, rgba(163,190,210,.52) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(163,190,210,.25) 1px, transparent 1px);
+      background-size: 44px 76px;
+      mask-image: radial-gradient(circle, #000 42%, transparent 72%);
+    }
+
+    .proof-strip { background: var(--midnight); color: var(--white); }
+    .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .proof-item { padding: 34px 28px; border-left: 1px solid rgba(255,255,255,.14); }
+    .proof-item:first-child { border-left: 0; padding-left: 0; }
+    .proof-kicker { display: block; color: var(--cyan); font-size: 1.6rem; font-weight: 600; letter-spacing: -.03em; }
+    .proof-copy { color: #c5cede; font-size: .88rem; }
+
+    .section { padding: 110px 0; }
+    .section.dark { background: var(--ink); color: var(--white); }
+    .section-intro { display: grid; grid-template-columns: 1fr .7fr; align-items: end; gap: 70px; margin-bottom: 58px; }
+    .section-intro .lead { color: #56657a; }
+    .dark .section-intro .lead { color: #aeb9ca; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+    .filter {
+      padding: 10px 14px;
+      border: 1px solid #aebbc7;
+      border-radius: 999px;
+      background: transparent;
+      color: #334156;
+      font-size: .78rem;
+      cursor: pointer;
+    }
+    .filter.active { border-color: var(--ink); background: var(--ink); color: var(--white); }
+
+    .course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .course-card {
+      display: flex;
+      min-height: 590px;
+      flex-direction: column;
+      border: 1px solid var(--dark-line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 9px 30px rgba(6,16,31,.04);
+      overflow: hidden;
+      transition: box-shadow .2s ease, transform .2s ease;
+    }
+    .course-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+    .card-top { position: relative; padding: 30px 30px 24px; border-bottom: 1px solid var(--dark-line); }
+    .card-number { position: absolute; top: 20px; right: 26px; color: #d4dde5; font-size: 3.4rem; font-weight: 500; letter-spacing: -.08em; line-height: 1; }
+    .badge { display: inline-flex; margin-bottom: 24px; padding: 6px 9px; background: #e9faff; color: #006f94; font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .course-card h3 { max-width: 78%; }
+    .course-meta { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 16px; color: #657287; font-size: .78rem; }
+    .card-body { display: flex; flex: 1; flex-direction: column; padding: 25px 30px 30px; }
+    .card-body > p { color: #435169; }
+    .outcome { margin: 24px 0; padding: 16px 0 16px 17px; border-left: 3px solid var(--cyan); color: #29374c; font-size: .9rem; }
+    .card-buy { margin-top: auto; }
+    .price-row { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 15px; }
+    .price-label { display: block; color: #69768a; font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .price { display: block; margin-top: 2px; font-size: 1.75rem; font-weight: 600; letter-spacing: -.04em; }
+    .format-select {
+      min-width: 170px;
+      min-height: 48px;
+      padding: 9px 34px 9px 12px;
+      border: 1px solid #9eabb8;
+      border-radius: var(--radius);
+      background: linear-gradient(45deg, transparent 50%, #46556b 50%) calc(100% - 16px) 52%/6px 6px no-repeat,
+                  linear-gradient(135deg, #46556b 50%, transparent 50%) calc(100% - 12px) 52%/6px 6px no-repeat,
+                  #fff;
+      color: var(--ink);
+      font-size: .82rem;
+      appearance: none;
+    }
+    .travel-note { margin-top: 9px; color: #78869a; font-size: .72rem; }
+
+    .package-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .package {
+      display: flex;
+      flex-direction: column;
+      padding: 31px 26px;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.035);
+    }
+    .package.featured { border-color: var(--cyan); background: linear-gradient(150deg, rgba(36,200,242,.12), rgba(255,255,255,.035)); }
+    .package .badge { align-self: flex-start; }
+    .package h3 { min-height: 70px; }
+    .package > p { margin: 18px 0 24px; color: #adb9ca; font-size: .9rem; }
+    .package ul { margin: 0 0 28px; padding: 0; list-style: none; }
+    .package li { position: relative; margin: 0 0 10px; padding-left: 18px; color: #d4dbe6; font-size: .82rem; }
+    .package li::before { content: ""; position: absolute; top: .65em; left: 0; width: 6px; height: 6px; background: var(--cyan); transform: rotate(45deg); }
+    .package-price { margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.14); }
+    .package-price strong { display: block; margin-bottom: 14px; font-size: 1.55rem; font-weight: 500; letter-spacing: -.04em; }
+
+    .pathway { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid #cdd7df; border-bottom: 1px solid #cdd7df; }
+    .path-step { min-height: 240px; padding: 27px 18px; border-left: 1px solid #cdd7df; }
+    .path-step:first-child { border-left: 0; }
+    .step-no { display: block; margin-bottom: 70px; color: var(--cyan-strong); font-size: .72rem; font-weight: 700; letter-spacing: .12em; }
+    .path-step h3 { margin-bottom: 10px; font-size: 1rem; letter-spacing: -.02em; }
+    .path-step p { color: #69768a; font-size: .78rem; line-height: 1.5; }
+
+    .discovery {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      border-radius: var(--radius);
+      background: var(--midnight);
+      color: var(--white);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .discovery-copy { padding: clamp(38px, 6vw, 70px); }
+    .discovery-copy h2 { font-size: clamp(2.2rem, 4vw, 4.2rem); }
+    .discovery-copy .lead { margin: 25px 0 30px; color: #c4ccda; }
+    .discovery-panel { padding: clamp(35px, 5vw, 60px); background: var(--cyan); color: var(--ink); }
+    .discovery-panel h3 { margin-bottom: 22px; }
+    .discovery-panel ul { margin: 0 0 30px; padding: 0; list-style: none; }
+    .discovery-panel li { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(6,16,31,.18); font-size: .88rem; }
+    .mini-price { margin-bottom: 20px; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+    .mini-price strong { display: block; font-size: 1.7rem; letter-spacing: -.04em; text-transform: none; }
+
+    .site-footer { padding: 60px 0 36px; background: #030b17; color: var(--white); }
+    .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-bottom: 42px; }
+    .footer-tagline { max-width: 420px; color: #8290a5; font-size: .86rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px 26px; }
+    .footer-links a { color: #aeb8c8; font-size: .78rem; text-decoration: none; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 24px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.12); color: #77859b; font-size: .75rem; }
+
+    .overlay { position: fixed; inset: 0; z-index: 90; background: rgba(2,8,18,.72); opacity: 0; pointer-events: none; transition: opacity .22s ease; }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      width: min(470px, 100%);
+      height: 100dvh;
+      flex-direction: column;
+      background: var(--white);
+      box-shadow: -20px 0 70px rgba(0,0,0,.22);
+      transform: translateX(105%);
+      transition: transform .25s ease;
+    }
+    .cart-drawer.open { transform: none; }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 24px 25px; border-bottom: 1px solid var(--dark-line); }
+    .drawer-head h2 { font-size: 1.55rem; }
+    .icon-btn { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid #aab6c3; border-radius: 50%; background: transparent; color: var(--ink); font-size: 1.3rem; cursor: pointer; }
+    .cart-items { flex: 1; padding: 8px 25px; overflow: auto; }
+    .empty-cart { padding: 54px 0; color: #68768b; text-align: center; }
+    .cart-line { display: grid; grid-template-columns: 1fr auto; gap: 15px; padding: 21px 0; border-bottom: 1px solid var(--dark-line); }
+    .cart-line h3 { margin-bottom: 5px; font-size: 1rem; letter-spacing: -.02em; }
+    .cart-line p { color: #6c798d; font-size: .75rem; }
+    .line-price { text-align: right; font-weight: 600; }
+    .remove { margin-top: 8px; border: 0; background: transparent; color: #6e7c90; font-size: .72rem; text-decoration: underline; cursor: pointer; }
+    .cart-summary { padding: 23px 25px 26px; border-top: 1px solid var(--dark-line); background: #f6f8fa; }
+    .total-row { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 15px; }
+    .total-row strong { font-size: 1.35rem; }
+    .deposit-note { margin: 0 0 18px; color: #68758a; font-size: .72rem; line-height: 1.5; }
+
+    .toast { position: fixed; bottom: 24px; left: 50%; z-index: 130; padding: 13px 18px; border-radius: var(--radius); background: var(--cyan); color: var(--ink); font-size: .82rem; font-weight: 600; box-shadow: var(--shadow); transform: translate(-50%, 140%); transition: transform .25s ease; }
+    .toast.show { transform: translate(-50%, 0); }
+
+    @media (max-width: 960px) {
+      .nav-links a:not(.cart-button) { display: none; }
+      .hero { min-height: auto; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .cube-field { position: absolute; right: -70px; bottom: -80px; width: 330px; opacity: .32; }
+      .section-intro { grid-template-columns: 1fr; gap: 24px; }
+      .package-grid { grid-template-columns: 1fr; }
+      .package h3 { min-height: 0; }
+      .pathway { grid-template-columns: repeat(3, 1fr); }
+      .path-step:nth-child(4) { border-left: 0; }
+      .discovery { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 28px, 1120px); }
+      .site-header .brand-mark { width: 34px; height: 34px; }
+      .brand-name { font-size: .72rem; }
+      .nav-wrap { min-height: 70px; gap: 12px; }
+      .cart-button { padding: 9px; font-size: 0; }
+      .cart-count { font-size: .75rem; }
+      .hero { padding: 76px 0 72px; }
+      .hero-grid { gap: 20px; }
+      .hero-actions .btn { width: 100%; }
+      .proof-grid { grid-template-columns: 1fr; padding: 12px 0; }
+      .proof-item, .proof-item:first-child { padding: 18px 0; border-left: 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+      .proof-item:last-child { border-bottom: 0; }
+      .section { padding: 78px 0; }
+      .course-grid { grid-template-columns: 1fr; }
+      .course-card { min-height: 0; }
+      .card-top, .card-body { padding-left: 22px; padding-right: 22px; }
+      .price-row { align-items: stretch; flex-direction: column; }
+      .format-select { width: 100%; }
+      .pathway { grid-template-columns: 1fr; }
+      .path-step, .path-step:nth-child(4) { min-height: 0; padding: 24px 0; border-left: 0; border-bottom: 1px solid #cdd7df; }
+      .step-no { margin-bottom: 22px; }
+      .footer-top, .footer-bottom { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="#top" aria-label="Grand Strategy home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M24 3 42 13v22L24 45 6 35V13z"/><path d="m6 13 18 10 18-10M6 35l18-10 18 10M24 3v42M15 8v32M33 8v32M6 24h36" opacity=".72"/></g></svg>
+        <span class="brand-name">Grand Strategy</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#courses">Courses</a>
+        <a href="#programs">Programs</a>
+        <a href="#discovery">Discovery Day</a>
+        <button class="cart-button" type="button" data-open-cart>Cart <span class="cart-count" data-cart-count>0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="shell hero-grid">
+        <div>
+          <p class="eyebrow">Microsoft Copilot training</p>
+          <h1>Turn Copilot into a new way of working.</h1>
+          <p class="lead">Build the skills, workflows and habits your people need to move from experimenting with AI to creating measurable value with it.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#courses">Explore courses</a>
+            <a class="btn secondary" href="https://calendar.app.google/p8DynbYQdBA4Kxs56" target="_blank" rel="noopener">Book a discovery call</a>
+          </div>
+          <div class="hero-meta" aria-label="Program qualities">
+            <span>Role-based</span><span>Human-governed</span><span>Built around real work</span>
+          </div>
+        </div>
+        <div class="cube-field" aria-hidden="true"><div class="grid-lines"></div></div>
+      </div>
+    </section>
+
+    <section class="proof-strip" aria-label="Training experience">
+      <div class="shell proof-grid">
+        <div class="proof-item"><span class="proof-kicker">1,000+</span><span class="proof-copy">employees reached through practical AI and digital-skills learning</span></div>
+        <div class="proof-item"><span class="proof-kicker">Six offers</span><span class="proof-copy">from foundational prompting to organizational transformation</span></div>
+        <div class="proof-item"><span class="proof-kicker">Real work</span><span class="proof-copy">tangible tools, redesigned workflows and clear next actions</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="courses">
+      <div class="shell">
+        <div class="section-intro">
+          <div><p class="eyebrow">Course portfolio</p><h2>Choose the capability your team needs next.</h2></div>
+          <p class="lead">Private, cohort-based learning for organizations. Choose one course and proceed to secure Stripe checkout.</p>
+        </div>
+        <div class="filters" aria-label="Filter courses">
+          <button class="filter active" type="button" data-filter="all">All courses</button>
+          <button class="filter" type="button" data-filter="beginner">Beginner friendly</button>
+          <button class="filter" type="button" data-filter="advanced">Advanced</button>
+          <button class="filter" type="button" data-filter="leaders">For leaders</button>
+        </div>
+        <div class="course-grid">
+          <article class="course-card" data-tags="beginner">
+            <div class="card-top"><span class="card-number">01</span><span class="badge">Prompt</span><h3>Prompt Smarter: The 4S Approach™</h3><div class="course-meta"><span>90 minutes</span><span>Beginner–intermediate</span><span>Up to 30</span></div></div>
+            <div class="card-body"><p>Build stronger context, diagnose weak prompts, iterate with purpose and turn effective patterns into reusable tools.</p><p class="outcome"><strong>Your team leaves with:</strong> a 4S prompt guide, reusable templates, practical exercises and Q&amp;A.</p><div class="card-buy"><div class="price-row"><div><span class="price-label">Private cohort</span><span class="price">$2,500</span></div></div><button class="btn dark full add-to-cart" type="button" data-id="prompt-smarter" data-name="Prompt Smarter: The 4S Approach™" data-price="2500" data-checkout="https://buy.stripe.com/3cI8wQ4WSgrdaaFaFIcV20n">Buy course</button><p class="travel-note">Travel is quoted separately for on-site delivery.</p></div></div>
+          </article>
+
+          <article class="course-card" data-tags="beginner">
+            <div class="card-top"><span class="card-number">02</span><span class="badge">Power use</span><h3>Copilot Power User</h3><div class="course-meta"><span>3 hours</span><span>Beginner–intermediate</span><span>Up to 25</span></div></div>
+            <div class="card-body"><p>Apply prompt anatomy, Microsoft 365 use cases, synthesis, drafting, validation, custom instructions and personal prompt libraries.</p><p class="outcome"><strong>Your team leaves with:</strong> a participant workbook, prompt library and 30-day practice plan.</p><div class="card-buy"><div class="price-row"><div><span class="price-label">Private cohort</span><span class="price">$4,000</span></div></div><button class="btn dark full add-to-cart" type="button" data-id="copilot-power-user" data-name="Copilot Power User" data-price="4000" data-checkout="https://buy.stripe.com/4gM4gAahcej54QlbJMcV20m">Buy course</button><p class="travel-note">Travel is quoted separately for on-site delivery.</p></div></div>
+          </article>
+
+          <article class="course-card" data-tags="advanced">
+            <div class="card-top"><span class="card-number">03</span><span class="badge">Prepare</span><h3>AI-Ready Workspace™</h3><div class="course-meta"><span>3 hours</span><span>Intermediate</span><span>Up to 25</span></div></div>
+            <div class="card-body"><p>Create the information hygiene, folder logic, context packs, Markdown files and custom instructions that make AI work better.</p><p class="outcome"><strong>Your team leaves with:</strong> a Personal AI Workspace Starter Kit.</p><div class="card-buy"><div class="price-row"><div><span class="price-label">Private cohort</span><span class="price">$4,500</span></div></div><button class="btn dark full add-to-cart" type="button" data-id="ai-ready-workspace" data-name="AI-Ready Workspace™" data-price="4500" data-checkout="https://buy.stripe.com/8x2fZiexscaX6YtcNQcV20o">Buy course</button><p class="travel-note">Travel is quoted separately for on-site delivery.</p></div></div>
+          </article>
+
+          <article class="course-card" data-tags="advanced">
+            <div class="card-top"><span class="card-number">04</span><span class="badge">Redesign</span><h3>From Prompts to Workflows™</h3><div class="course-meta"><span>Half-day</span><span>Intermediate–advanced</span><span>Up to 20</span></div></div>
+            <div class="card-body"><p>Separate human judgment from AI work, build prompt chains, add review checkpoints and turn knowledge work into repeatable procedures.</p><p class="outcome"><strong>Your team leaves with:</strong> two to three redesigned workflows and reusable workflow templates.</p><div class="card-buy"><div class="price-row"><div><span class="price-label">Private cohort</span><span class="price">$6,500</span></div></div><button class="btn dark full add-to-cart" type="button" data-id="prompts-to-workflows" data-name="From Prompts to Workflows™" data-price="6500" data-checkout="https://buy.stripe.com/14A6oI8942An1E97twcV20p">Buy course</button><p class="travel-note">Travel is quoted separately for on-site delivery.</p></div></div>
+          </article>
+
+          <article class="course-card" data-tags="advanced">
+            <div class="card-top"><span class="card-number">05</span><span class="badge">Build</span><h3>Build Your First Copilot Agent™</h3><div class="course-meta"><span>Half or full day</span><span>Intermediate–advanced</span><span>Up to 20</span></div></div>
+            <div class="card-body"><p>Select the right use case, shape instructions and knowledge sources, design guardrails, test the concept and keep people in the loop.</p><p class="outcome"><strong>Your team leaves with:</strong> an Agent Design Canvas and a prototype concept for a real organizational use case.</p><div class="card-buy"><div class="price-row"><div><span class="price-label">Private cohort</span><span class="price">$7,500</span></div></div><button class="btn dark full add-to-cart" type="button" data-id="first-copilot-agent" data-name="Build Your First Copilot Agent™" data-price="7500" data-checkout="https://buy.stripe.com/00waEYdto8YLeqV3dgcV20q">Buy course</button><p class="travel-note">Travel is quoted separately for on-site delivery.</p></div></div>
+          </article>
+
+          <article class="course-card" data-tags="leaders">
+            <div class="card-top"><span class="card-number">06</span><span class="badge">Lead</span><h3>Leading the AI-Powered Organization™</h3><div class="course-meta"><span>2 hours</span><span>Executives</span><span>Up to 15 leaders</span></div></div>
+            <div class="card-body"><p>Clarify operating-model implications, human/AI work allocation, responsible use, workforce capacity and how value will be measured.</p><p class="outcome"><strong>Your leaders leave with:</strong> shared priorities, a decision summary and recommended next actions.</p><div class="card-buy"><div class="price-row"><div><span class="price-label">Leadership cohort</span><span class="price">$5,000</span></div></div><button class="btn dark full add-to-cart" type="button" data-id="leading-ai-organization" data-name="Leading the AI-Powered Organization™" data-price="5000" data-checkout="https://buy.stripe.com/fZu8wQahc2An3Mh5locV20r">Buy course</button><p class="travel-note">Travel is quoted separately for on-site delivery.</p></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark" id="programs">
+      <div class="shell">
+        <div class="section-intro"><div><p class="eyebrow">Organizational programs</p><h2>From a practical start to enterprise transformation.</h2></div><p class="lead">Combine learning with readiness, role-based use cases, workflow redesign and a clear adoption roadmap.</p></div>
+        <div class="package-grid">
+          <article class="package"><span class="badge">Focused start</span><h3>Copilot QuickStart™</h3><p>For organizations beginning adoption or seeking a practical reset.</p><ul><li>Leadership intake and readiness pulse</li><li>4S and Power User workshops</li><li>Customized prompt library</li><li>Office hour and adoption recommendations</li></ul><div class="package-price"><span class="price-label">Starting at</span><strong>$12,500</strong><a class="btn secondary full" href="https://calendar.app.google/p8DynbYQdBA4Kxs56" target="_blank" rel="noopener">Scope this program</a></div></article>
+          <article class="package featured"><span class="badge">Flagship program</span><h3>Copilot Workforce Accelerator™</h3><p>For licensed organizations seeing inconsistent adoption or limited business value.</p><ul><li>Adoption assessment and interviews</li><li>Three core workshops and role-based labs</li><li>AI Champions training</li><li>30/60/90-day roadmap</li></ul><div class="package-price"><span class="price-label">Typical range</span><strong>$25,000–$40,000</strong><a class="btn full" href="https://calendar.app.google/p8DynbYQdBA4Kxs56" target="_blank" rel="noopener">Design our program</a></div></article>
+          <article class="package"><span class="badge">Enterprise</span><h3>AI-Powered Organization™</h3><p>For organizations moving from tool adoption to an AI-enabled operating model.</p><ul><li>AI and workspace readiness</li><li>Priority workflow redesign</li><li>Agent discovery and prototyping</li><li>Governance, measurement and scale roadmap</li></ul><div class="package-price"><span class="price-label">Typical range</span><strong>$60,000–$125,000+</strong><a class="btn secondary full" href="https://calendar.app.google/p8DynbYQdBA4Kxs56" target="_blank" rel="noopener">Start a conversation</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="path-title">
+      <div class="shell"><div class="section-intro"><div><p class="eyebrow">Capability pathway</p><h2 id="path-title">One clear route from prompts to transformation.</h2></div><p class="lead">Start where the work is stuck. Each offer can stand alone or build toward the next stage.</p></div><div class="pathway"><div class="path-step"><span class="step-no">01</span><h3>Prompt</h3><p>Get better answers.</p></div><div class="path-step"><span class="step-no">02</span><h3>Power use</h3><p>Use Copilot confidently.</p></div><div class="path-step"><span class="step-no">03</span><h3>Prepare</h3><p>Improve information and context.</p></div><div class="path-step"><span class="step-no">04</span><h3>Redesign</h3><p>Make work repeatable.</p></div><div class="path-step"><span class="step-no">05</span><h3>Build</h3><p>Extend work through agents.</p></div><div class="path-step"><span class="step-no">06</span><h3>Transform</h3><p>Scale adoption and value.</p></div></div></div>
+    </section>
+
+    <section class="section" id="discovery">
+      <div class="shell discovery">
+        <div class="discovery-copy"><p class="eyebrow">Strategic entry offer</p><h2>Find the work where AI can create the most value.</h2><p class="lead">An AI Workflow Discovery Day brings leaders and employees together around real work—not hypothetical demonstrations.</p><a class="btn" href="https://calendar.app.google/p8DynbYQdBA4Kxs56" target="_blank" rel="noopener">Schedule a discovery call</a></div>
+        <div class="discovery-panel"><h3>Your AI Opportunity Map includes</h3><ul><li>Top 10 prioritized opportunities</li><li>Three immediate wins</li><li>Potential agent candidates</li><li>Training and capability gaps</li><li>Recommended 90-day action plan</li></ul><p class="mini-price">Investment guide<strong>$10,000–$15,000</strong></p><p>Use the call to confirm scope, participating functions and the right delivery format.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="shell"><div class="footer-top"><a class="brand" href="#top"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M24 3 42 13v22L24 45 6 35V13z"/><path d="m6 13 18 10 18-10M6 35l18-10 18 10M24 3v42M15 8v32M33 8v32M6 24h36" opacity=".72"/></g></svg><span class="brand-name">Grand Strategy</span></a><p class="footer-tagline">Human-centered transformation for the AI era.</p><div class="footer-links"><a href="#courses">Courses</a><a href="#programs">Programs</a><a href="https://www.grandstrategy.llc/" target="_blank" rel="noopener">Main website</a><a href="mailto:hello@grandstrategy.llc">Contact</a></div></div><div class="footer-bottom"><span>© 2026 Grand Strategy Consulting LLC</span><span>Course prices cover one private cohort. On-site travel is additional.</span></div></div></footer>
+
+  <div class="overlay" data-overlay></div>
+  <aside class="cart-drawer" aria-hidden="true" aria-labelledby="cart-title" data-cart-drawer>
+    <div class="drawer-head"><h2 id="cart-title">Your course cart</h2><button class="icon-btn" type="button" aria-label="Close cart" data-close-cart>×</button></div>
+    <div class="cart-items" data-cart-items></div>
+    <div class="cart-summary"><div class="total-row"><span>Estimated total</span><strong data-cart-total>$0</strong></div><p class="deposit-note">Stripe Checkout opens securely in a new tab. Each payment link purchases one course at the listed base price. Travel, customization and Microsoft licensing are not included.</p><a class="btn dark full disabled" href="#" target="_blank" rel="noopener" aria-disabled="true" data-payment>Select one course to pay</a><a class="btn full" style="margin-top:10px" href="https://calendar.app.google/p8DynbYQdBA4Kxs56" target="_blank" rel="noopener">Discuss this cart</a></div>
+  </aside>
+  <div class="toast" role="status" aria-live="polite" data-toast>Course added to cart</div>
+
+  <script>
+    (() => {
+      const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+      const storageKey = 'gsc-copilot-course-cart';
+      const catalog = {
+        'prompt-smarter': { price: 2500, checkout: 'https://buy.stripe.com/3cI8wQ4WSgrdaaFaFIcV20n' },
+        'copilot-power-user': { price: 4000, checkout: 'https://buy.stripe.com/4gM4gAahcej54QlbJMcV20m' },
+        'ai-ready-workspace': { price: 4500, checkout: 'https://buy.stripe.com/8x2fZiexscaX6YtcNQcV20o' },
+        'prompts-to-workflows': { price: 6500, checkout: 'https://buy.stripe.com/14A6oI8942An1E97twcV20p' },
+        'first-copilot-agent': { price: 7500, checkout: 'https://buy.stripe.com/00waEYdto8YLeqV3dgcV20q' },
+        'leading-ai-organization': { price: 5000, checkout: 'https://buy.stripe.com/fZu8wQahc2An3Mh5locV20r' }
+      };
+      const getCart = () => {
+        try {
+          return (JSON.parse(localStorage.getItem(storageKey)) || [])
+            .filter(item => catalog[item.id])
+            .map(item => ({ ...item, ...catalog[item.id] }))
+            .slice(-1);
+        } catch { return []; }
+      };
+      let cart = getCart();
+      const drawer = document.querySelector('[data-cart-drawer]');
+      const overlay = document.querySelector('[data-overlay]');
+      const toast = document.querySelector('[data-toast]');
+      const cartItems = document.querySelector('[data-cart-items]');
+      const count = document.querySelector('[data-cart-count]');
+      const total = document.querySelector('[data-cart-total]');
+      const payment = document.querySelector('[data-payment]');
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        window.setTimeout(() => toast.classList.remove('show'), 1900);
+      }
+      function openCart() {
+        drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('locked');
+        drawer.setAttribute('aria-hidden', 'false'); drawer.querySelector('[data-close-cart]').focus();
+      }
+      function closeCart() {
+        drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('locked');
+        drawer.setAttribute('aria-hidden', 'true');
+      }
+      function saveCart() { localStorage.setItem(storageKey, JSON.stringify(cart)); renderCart(); }
+      function renderCart() {
+        count.textContent = cart.length;
+        total.textContent = money.format(cart.reduce((sum, item) => sum + item.price, 0));
+        if (cart.length === 1) {
+          payment.href = cart[0].checkout;
+          payment.textContent = `Pay securely · ${money.format(cart[0].price)}`;
+          payment.classList.remove('disabled');
+          payment.setAttribute('aria-disabled', 'false');
+        } else {
+          payment.removeAttribute('href');
+          payment.textContent = 'Select a course to pay';
+          payment.classList.add('disabled');
+          payment.setAttribute('aria-disabled', 'true');
+        }
+        if (!cart.length) {
+          cartItems.innerHTML = '<p class="empty-cart">Your cart is ready for a course.</p>';
+          return;
+        }
+        cartItems.innerHTML = cart.map((item, index) => `<div class="cart-line"><div><h3>${item.name}</h3><p>Private cohort</p><a href="${item.checkout}" target="_blank" rel="noopener">Pay securely with Stripe</a></div><div class="line-price">${money.format(item.price)}<br><button class="remove" type="button" data-remove="${index}">Remove</button></div></div>`).join('');
+        cartItems.querySelectorAll('[data-remove]').forEach(button => button.addEventListener('click', () => {
+          cart.splice(Number(button.dataset.remove), 1); saveCart();
+        }));
+      }
+
+      document.querySelectorAll('.add-to-cart').forEach(button => button.addEventListener('click', () => {
+        cart = [{ id: button.dataset.id, name: button.dataset.name, price: Number(button.dataset.price), checkout: button.dataset.checkout }];
+        saveCart(); showToast('Course selected'); openCart();
+      }));
+      document.querySelectorAll('[data-open-cart]').forEach(button => button.addEventListener('click', openCart));
+      document.querySelector('[data-close-cart]').addEventListener('click', closeCart);
+      overlay.addEventListener('click', closeCart);
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') closeCart(); });
+
+      document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+        document.querySelectorAll('[data-filter]').forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        const tag = button.dataset.filter;
+        document.querySelectorAll('.course-card').forEach(card => { card.hidden = tag !== 'all' && !card.dataset.tags.includes(tag); });
+      }));
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
+

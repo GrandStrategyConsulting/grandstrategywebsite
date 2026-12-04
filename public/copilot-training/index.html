@@ -220,6 +220,7 @@
       overflow: hidden;
       transition: box-shadow .2s ease, transform .2s ease;
     }
+    .course-card[hidden] { display: none; }
     .course-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
     .card-top { position: relative; padding: 30px 30px 24px; border-bottom: 1px solid var(--dark-line); }
     .card-number { position: absolute; top: 20px; right: 26px; color: #d4dde5; font-size: 3.4rem; font-weight: 500; letter-spacing: -.08em; line-height: 1; }
@@ -428,11 +429,11 @@
           <div><p class="eyebrow">Course portfolio</p><h2>Choose the capability your team needs next.</h2></div>
           <p class="lead">Private, cohort-based learning for organizations. Choose one course and proceed to secure Stripe checkout.</p>
         </div>
-        <div class="filters" aria-label="Filter courses">
-          <button class="filter active" type="button" data-filter="all">All courses</button>
-          <button class="filter" type="button" data-filter="beginner">Beginner friendly</button>
-          <button class="filter" type="button" data-filter="advanced">Advanced</button>
-          <button class="filter" type="button" data-filter="leaders">For leaders</button>
+        <div class="filters" role="group" aria-label="Filter courses">
+          <button class="filter active" type="button" data-filter="all" aria-pressed="true">All courses</button>
+          <button class="filter" type="button" data-filter="beginner" aria-pressed="false">Beginner friendly</button>
+          <button class="filter" type="button" data-filter="advanced" aria-pressed="false">Advanced</button>
+          <button class="filter" type="button" data-filter="leaders" aria-pressed="false">For leaders</button>
         </div>
         <div class="course-grid">
           <article class="course-card" data-tags="beginner">
@@ -578,10 +579,17 @@
       document.addEventListener('keydown', event => { if (event.key === 'Escape') closeCart(); });
 
       document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
-        document.querySelectorAll('[data-filter]').forEach(item => item.classList.remove('active'));
+        document.querySelectorAll('[data-filter]').forEach(item => {
+          item.classList.remove('active');
+          item.setAttribute('aria-pressed', 'false');
+        });
         button.classList.add('active');
+        button.setAttribute('aria-pressed', 'true');
         const tag = button.dataset.filter;
-        document.querySelectorAll('.course-card').forEach(card => { card.hidden = tag !== 'all' && !card.dataset.tags.includes(tag); });
+        document.querySelectorAll('.course-card').forEach(card => {
+          const tags = card.dataset.tags.split(/\s+/);
+          card.hidden = tag !== 'all' && !tags.includes(tag);
+        });
       }));
       renderCart();
     })();

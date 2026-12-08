@@ -8,7 +8,7 @@ const navItems = [
   ['AI Readiness', '#readiness'], ['AI Skills Workshops', '#skills'],
   ['AI Learning Circles', '#circles'], ['Emotional Intelligence', '#emotional-intelligence'],
   ['Change & Transformation', '#transformation'], ['Results', '#results'], ['About', '#about'],
-  ['FAQs', '/faq'], ['Capability Statement', '/capabilitystatement'],
+  ['Orchestra Strategy', '/orchestra-workforce-culture'], ['FAQs', '/faq'], ['Capability Statement', '/capabilitystatement'],
 ];
 
 const needs = [
@@ -273,7 +273,7 @@ export default function Home() {
 
       <section className="final-cta contact-section" id="contact"><div className="final-glow" aria-hidden="true" /><div className="contact-intro"><p className="eyebrow">The human capability behind AI performance</p><h2>Give people more than access.<br /><span>Give them the capability to use AI well.</span></h2><p>Tell us where you want to begin. Send us a message via the form. We look forward to speaking with you.</p></div><ContactForm /></section>
 
-      <footer><a className="brand" href="#top"><Brand /><span>Grand Strategy</span></a><p>Human-centered transformation for the AI era.</p><div><a href="/ai-readiness">AI readiness</a><a href="/copilot-training">Copilot training</a><a href="/ai-workflow-solutions">Workflow solutions</a><a href="/faq">FAQs</a><a href="/capabilitystatement">Capability statement</a></div><p className="copyright">© {new Date().getFullYear()} Grand Strategy Consulting LLC</p></footer>
+      <footer><a className="brand" href="#top"><Brand /><span>Grand Strategy</span></a><p>Human-centered transformation for the AI era.</p><div><a href="/ai-readiness">AI readiness</a><a href="/copilot-training">Copilot training</a><a href="/ai-workflow-solutions">Workflow solutions</a><a href="/orchestra-workforce-culture">Orchestra strategy</a><a href="/faq">FAQs</a><a href="/capabilitystatement">Capability statement</a></div><p className="copyright">© {new Date().getFullYear()} Grand Strategy Consulting LLC</p></footer>
     </main>
   );
 }

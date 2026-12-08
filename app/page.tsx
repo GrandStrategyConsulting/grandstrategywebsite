@@ -92,6 +92,7 @@ const team = [
   { name: 'Charles R. Collins Jnr', role: 'Founder and AI Adoption Specialist', image: '/team-composite.png', crop: 'charles' },
   { name: 'Zena Tuitt Collins', role: 'Principal Consultant and Director of Business Development', image: '/team-composite.png', crop: 'zena' },
   { name: 'Mela Toro Waters', role: 'Organizational Development Consultant', image: '/team-composite.png', crop: 'mela' },
+  { name: 'Felicia Rickards', role: 'Strategy & Leadership Consultant', image: '/felicia-rickards.webp', crop: 'felicia' },
   { name: 'David R. Caruso, PhD', role: 'Psychologist focused on the assessment and development of emotional intelligence', image: '/david-caruso.jpg', crop: 'david' },
 ];
 
@@ -226,7 +227,7 @@ export default function Home() {
           <div className="team-grid">
             {team.map(member => (
               <article className="team-member" key={member.name}>
-                <div className={`portrait-frame ${member.crop === 'david' ? 'photo' : 'composite'} ${member.crop}`}>
+                <div className={`portrait-frame ${member.image === '/team-composite.png' ? 'composite' : 'photo'} ${member.crop}`}>
                   <img src={member.image} alt={member.name} />
                 </div>
                 <h4>{member.name}</h4><p>{member.role}</p>
